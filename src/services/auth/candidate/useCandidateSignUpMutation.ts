@@ -1,8 +1,10 @@
 import {
   CandidateLoginResponse,
+  CandidateLogoutResponse,
   CandidateSignUpResponse,
   CandidateVerifyEmailResponse,
 } from "@/lib/models/auth/candidate/candidateAuthResponseModels";
+import { apiInstance } from "@/services/apiInterceptor";
 import { extractAxiosErrorMessage } from "@/services/GlobalErrorHandler/error";
 import { noInterceptorInstance } from "@/services/noInterceptorInstance";
 import { useMutation } from "@tanstack/react-query";
@@ -10,6 +12,7 @@ import { useCallback } from "react";
 export const LOGIN_MUTATION_KEY = ["login"];
 export const SIGNUP_MUTATION_KEY = ["signup"];
 export const VERIFY_EMAIL_MUTATION_KEY = ["verifyPassword"];
+export const LOGOUT_MUTATION_KEY = ["logout"];
 export type LoginRequestPayloadType = {
   email: string;
   password: string;
@@ -23,7 +26,7 @@ export type SignupRequestPayloadType = {
   last_name: string;
 };
 export type VerifyEmailRequestPayloadType = {
-  token: string;
+  code: string;
   email: string | null;
 };
 
@@ -60,7 +63,7 @@ export const useLoginMutation = () => {
         throw new Error("Invalid Login Response..Token or Expiry Data Missing");
       }
       localStorage.setItem(
-        "candidatekey",
+        "candidatestripekey",
         JSON.stringify({ access_token, expires_at })
       );
       console.log(response.data);
@@ -82,7 +85,7 @@ export const useVerifyEmailMutation = () => {
     try {
       const response =
         await noInterceptorInstance.post<CandidateVerifyEmailResponse>(
-          `/auth/verify/${data.token}/`,
+          `/auth/verify`,
           data
         );
       return response.data;
@@ -100,6 +103,26 @@ export const useVerifyEmailMutation = () => {
   >({
     mutationFn: request,
     mutationKey: VERIFY_EMAIL_MUTATION_KEY,
+    retry: false,
+  });
+};
+
+export const useCandidateLogoutMutation = () => {
+  const request = useCallback(async () => {
+    try {
+      const response = await apiInstance.post<CandidateLogoutResponse>(
+        "candidate/auth/logout/"
+      );
+      localStorage.removeItem("candidatestripekey");
+      return response.data;
+    } catch (err) {
+      throw new Error(extractAxiosErrorMessage(err, "Failed To Logout !"));
+    }
+  }, []);
+
+  return useMutation<CandidateLogoutResponse, Error, void>({
+    mutationFn: request,
+    mutationKey: LOGOUT_MUTATION_KEY,
     retry: false,
   });
 };
