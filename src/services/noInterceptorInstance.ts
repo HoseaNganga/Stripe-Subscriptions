@@ -11,11 +11,6 @@ export const noInterceptorInstance: AxiosInstance = axios.create({
 
 noInterceptorInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const fullUrl = `${config.baseURL || ""}${config.url || ""}`;
-    console.log("🔍 [Axios] Request URL:", fullUrl);
-    console.log("🟦 [Axios] Method:", config.method);
-    console.log("📦 [Axios] Payload:", config.data);
-
     return config;
   },
   (error: AxiosError) => {

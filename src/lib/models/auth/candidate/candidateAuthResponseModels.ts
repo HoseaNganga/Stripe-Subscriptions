@@ -29,3 +29,7 @@ export interface CandidateSignUpResponse {
 export interface CandidateVerifyEmailResponse {
   message: string;
 }
+
+export interface CandidateLogoutResponse {
+  message: string;
+}

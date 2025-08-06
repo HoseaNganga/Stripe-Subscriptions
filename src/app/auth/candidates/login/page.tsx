@@ -1,5 +1,5 @@
-import SignInForm from "@/app/features/auth/candidate/Signin/SigninForm";
-import SigninSocialMedia from "@/app/features/auth/candidate/Signin/SigninSocialMedia";
+import SignInForm from "@/features/auth/candidate/Signin/SigninForm";
+import SigninSocialMedia from "@/features/auth/candidate/Signin/SigninSocialMedia";
 
 const page = () => {
   return (

@@ -25,7 +25,7 @@ export const useCandidateCodeVerification = () => {
       await candidateTokenSchema.validate(verificationCode);
       const formatData = {
         email: storedEmail,
-        token: verificationCode,
+        code: verificationCode,
       };
 
       await mutateAsync(formatData)
